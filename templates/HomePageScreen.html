@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CuyaBot - Welcome to Your Hometown</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Inter', sans-serif;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    /* Background image with blur */
+    body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('/static/images/background.png') no-repeat center center/cover;
+  filter: blur(3px);
+  z-index: -2;
+  will-change: transform;
+}
+
+
+
+
+
+    main {
+      max-width: 900px;
+      margin: 4rem auto 5rem;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 4.5rem;
+      animation: fadeInUp 1s ease forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      color: #1e293b;
+      text-shadow: 1px 1px 4px rgba(37, 99, 235, 0.3);
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: #64748b;
+      margin-bottom: 2.5rem;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+    }
+
+    /* Buttons */
+    .btn-primary,
+    .btn-secondary {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 6px 15px rgba(37, 99, 235, 0.25);
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      margin: 0 0.5rem;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #df281b, #691e1e);
+      color: white;
+      border: none;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      transform-style: preserve-3d;
+      transform: translateZ(0);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+      background: linear-gradient(135deg, #d4281b, #691e1e);
+      box-shadow: 0 8px 20px rgba(235, 63, 37, 0.4);
+      outline: none;
+      transform: translateY(-3px);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+      border: 2px solid transparent;
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus {
+      background: transparent;
+      border-color: #2563eb;
+      color: #2563eb;
+      outline: none;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(37, 99, 235, 0.2);
+    }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 3rem;
+      animation: fadeInUp 1s ease forwards;
+      opacity: 0;
+      transform: translateY(20px);
+      animation-delay: 0.3s;
+      animation-fill-mode: forwards;
+    }
+
+    .features article {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 2rem 2.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+      cursor: default;
+      user-select: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .features article:hover,
+    .features article:focus-within {
+      box-shadow: 0 15px 30px rgba(37, 99, 235, 0.3);
+      transform: translateY(-5px);
+    }
+
+    /* Icon/logo container */
+    .features article .icon {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 1rem;
+    }
+
+    .features h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #1e293b;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .features p {
+      color: #64748b;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    .features a {
+      font-weight: 700;
+      color: #2563eb;
+      text-decoration: none;
+      font-size: 1rem;
+      user-select: none;
+    }
+
+    .features a:hover,
+    .features a:focus {
+      text-decoration: underline;
+      outline: none;
+    }
+
+    /* Footer */
+    footer {
+      background: #e2e8f0;
+      text-align: center;
+      padding: 1.75rem 1rem;
+      font-size: 0.9rem;
+      color: #475569;
+      user-select: none;
+      border-top: 1px solid #cbd5e1;
+      letter-spacing: 0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      main {
+        margin: 2.5rem 1rem 3rem;
+      }
+
+      .hero h1 {
+        font-size: 2.25rem;
+      }
+
+      .features {
+        gap: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+        <h1>Welcome to CuyaBot 2.0</h1>
+        </div>
+      <p>Your one-stop web app for emergency reporting, local info, and AI assistance in your hometown.</p>
+      <a href="{{ url_for('new_report') }}" class="btn-primary">Submit a Report</a>
+      <a href="{{ url_for('chatbot') }}" class="btn-secondary">Chat with CuyaBot</a>
+      <a href="{{ url_for('news') }}" class="btn-secondary">News</a>
+    </section>
+
+    <section class="features">
+      <article>
+        <img src="/static/images/history-book.png" alt="History Icon" class="icon" />
+        <h2>History</h2>
+        <p>Learn about the rich history of our community.</p>
+        <a href="{{ url_for('history') }}">Read More</a>
+      </article>
+      <article>
+        <img src="/static/images/diversity.png" alt="Barangay Icon" class="icon" />
+        <h2>Barangay Directory</h2>
+        <p>Find contact info for all barangays in your area.</p>
+        <a href="{{ url_for('barangay') }}">Explore</a>
+      </article>
+      <article>
+        <img src="/static/images/map.png" alt="Map Icon" class="icon" />
+        <h2>Interactive Map</h2>
+        <p>View emergency hotspots and facilities on the map.</p>
+        <a href="{{ url_for('map_view') }}">View Map</a>
+      </article>
+      <article>
+        <img src="/static/images/phone-chat.png" alt="Hotline Icon" class="icon" />
+        <h2>LGU Hotlines</h2>
+        <p>Quick access to local government hotlines.</p>
+        <a href="{{ url_for('hotlines') }}">See Hotlines</a>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 CuyaBot — Serving Your Hometown with Care</p>
+  </footer>
+</body>
+</html>

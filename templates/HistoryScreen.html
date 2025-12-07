@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CuyaBot - History</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&display=swap');
+
+  /* Reset */
+  * {
+    box-sizing: border-box;
+  }
+
+  .page-title {
+  text-align: center;
+  margin: 3rem 0 2rem;
+  user-select: none;
+}
+
+.page-title h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  color: #f0e6d2; /* historic parchment tone */
+  letter-spacing: 0.15em;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+
+  body {
+    margin: 0;
+    font-family: sans-serif;
+    background: none;
+    color: #ffffff;
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url('/static/images/history-bg.jpg') no-repeat center center fixed;
+  background-size: cover;
+  filter: blur(8px);
+  z-index: -2;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45); /* dark overlay */
+  z-index: -1;
+}
+
+  .history-section {
+    position: relative;
+    min-height: 80vh;
+    padding: 4rem 2rem;
+    margin: 2rem auto;
+    max-width: 900px;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.07);
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: saturate(180%) blur(8px);
+  }
+
+  .history-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(6px) brightness(0.6);
+    z-index: -1;
+    transition: background-image 0.5s ease-in-out;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.75rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.06em;
+    color: #ffffff;
+    user-select: none;
+  }
+
+  p {
+    font-size: 1.125rem;
+    font-family: Tahoma;
+    color: #ffffff;
+    user-select: text;
+    max-width: 700px;
+  }
+
+  /* Assign background images */
+  #origin::before {
+    background-image: url('/static/images/origin.jpg');
+  }
+  #first-cuyapenos::before {
+    background-image: url('/static/images/first-cuyapenos.jpg');
+  }
+  #revolutionary-era::before {
+    background-image: url('/static/images/revolutionary-era.jpg');
+  }
+  #mabini-capture::before {
+    background-image: url('/static/images/mabini-capture.jpg');
+  }
+  #present-day::before {
+    background-image: url('/static/images/present-day.jpg');
+  }
+  #past-mayors::before {
+    background-image: url('/static/images/past-mayors.jpg');
+  }
+
+  /* Fade-in on scroll animation */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    h2 {
+      font-size: 2rem;
+    }
+    .history-section {
+      padding: 2rem 1rem;
+      margin: 1.5rem 1rem;
+    }
+
+    
+
+  }
+</style>
+</head>
+<body>
+    <header class="page-title">
+  <h1>Pakasaritaan</h1>
+</header>
+
+  <section id="origin" class="history-section fade-in">
+    <h2>Origin of Name</h2>
+    <p>Cuyapo is named after the water cabbage <i>(Pistia stratiotes)</i>, which is called "kuyapo" in the Pangasinense language. Similarly, the district of Quiapo in Manila derives its name from the same plant, known as "kiyapo" in Tagalog, the modern spelling.</p>
+  </section>
+
+  <section id="first-cuyapenos" class="history-section fade-in">
+    <h2>The First Cuyapenos</h2>
+    <p>Pangasinenses from Paniqui, Tarlac, who used to pasture their cattle; foresters from Sta. Maria, Narvacan, Ilocos Sur; as well as settlers from Paoay and Batac in Ilocos Norte, and Pangasinenses from Calasiao and San Carlos, Pangasinan, migrated in great numbers to the town. It is said that the exodus, particularly from Ilocos Sur, was due to the forced labor imposed by the Spaniards during the construction of the Catholic Church in Sta. Maria, Ilocos Sur. Cuyapo was declared a barrio of Rosales on September 25, 1849, with Senior Santiago Vergara serving as its first Teniente del Barrio. At that time, Rosales was part of Nueva Ecija. In 1901, during the American Civil Commission, Rosales, along with Balungao, Umingan, and San Quintin, was separated from Nueva Ecija and became part of Pangasinan.</p>
+  </section>
+
+  <section id="revolutionary-era" class="history-section fade-in">
+    <h2>Revolutionary Era</h2>
+    <p>On July 1, 1898, General Mariano Llanera, then Military Governor of Nueva Ecija, appointed Don Marcelo Garcia—who was the last Capitan Municipal under the Spanish regime—as Presidente Municipal. Don Mariano Flores, the last Teniente Mayor, was appointed as Vice Presidente Municipal. Subsequently, municipal official elections were held under the supervisional government. This revolutionary government period lasted until the arrival of American forces in November 1898. During this time, the people demonstrated great patriotism and loyalty to the revolutionary cause.
+<br>
+On June 1, 1898, two to three hundred Cuyapeños, led by Teniente Isabelo del Valle from Paniqui, Tarlac, answered the call to duty and ambushed a heavily armed contingent of Spanish Cazadores en route from Rosales to Tarlac at Bessang (now part of Barangay Maycaban). The Cuyapeños were armed with only fifteen (15) Remington rifles, while the rest wielded bolos.</p>
+  </section>
+
+  <section id="mabini-capture" class="history-section fade-in">
+    <h2>The Mabini Capture</h2>
+    <p>Apolinario Mabini, known as the Sublime Paralytic, was captured by American soldiers on the morning of December 10, 1899, at about ten o’clock, while hiding in the house of Don Zacarias B. Flores. According to accounts, his location was allegedly revealed by a twelve-year-old boy named Damian Pascual, son of Simon Pascual and Feliciana Domingo, immediate neighbors of the Flores family.
+<br>
+However, during the centennial celebration of Mabini’s birth, the then 77-year-old Damian Pascual denied this claim, calling it false and baseless, and expressed that it had unfairly branded him a traitor in his hometown.
+<br>
+On that day, an unnamed tall and robust American cavalryman—who already knew where Mabini was hiding—approached Damian’s mother’s store while she was at the market. The soldier communicated through gestures, asking Damian if he had eggs for sale. Understanding the need, Damian retrieved eggs for the soldier, who then mixed egg contents with wine and drank it. The soldier inquired if Damian knew Mabini, to which the boy shook his head in denial. After finishing the third egg, the soldier gave Damian a five-dollar bill, explaining through gestures that it was worth ten pesos and no change was needed.
+<br>
+The soldier then took Damian by the hand, saying “come on pequeño,” and led him to Don Zacarias Flores’s house. Finding no one outside, the soldier pushed open the door to the room where Mabini was seated calmly in a reclined armchair. Upon greeting Mabini and gesturing for him to stand, Mabini replied, “I cannot stand.” Recognizing his condition, the soldier arrested him and called out to his fellow troops nearby, alerting them that Mabini was captured.
+<br>
+Mabini then asked Damian, “Bakit mo ako itinuro?” (Why did you show where I was?), but Damian responded, “Hindi po, ang Amerikano po ang nagdala sa akin dito at hindi ko alam ang dahilan.” (No sir, the American brought me here; I did not know the reason.)
+<br>
+Soldiers helped Mabini to stand and carried him to the convent, which served as a barracks. He was later transferred to Rosales, then Bayambang, and finally taken by train to Manila. Only Mabini and his brother Prudencio were in the house during the capture. Upon seeing his brother taken, Prudencio escaped through the kitchen window and informed Municipal President Don Mariano B. Flores. The military commander questioned the President about Mabini’s presence, but Don Mariano insisted he had no knowledge and would have reported it had he known.</p>
+  </section>
+
+  <section id="present-day" class="history-section fade-in">
+    <h2>Present-Day</h2>
+    <p>Today, Cuyapo is a vibrant and growing municipality in Nueva Ecija, known for its rich agricultural lands and warm, welcoming community. It thrives primarily on rice farming, with vast fields that support local farmers and contribute to the province’s status as the “Rice Granary of the Philippines.” Over the years, Cuyapo has developed its infrastructure, education, and public services, while maintaining its cultural heritage and close-knit barangay communities. The town continues to celebrate its history and traditions through festivals, civic programs, and initiatives that foster sustainable growth and community resilience. With ongoing efforts to improve healthcare, education, and disaster preparedness, Cuyapo is steadily advancing toward a prosperous and inclusive future.</p>
+  </section>
+
+  <section id="past-mayors" class="history-section fade-in">
+    <h2>Past and Present Mayors</h2>
+    <p>Cuyapo has been guided by a series of dedicated leaders over the decades, each contributing to the growth and development of the town. Beginning with Don Cristobal Mendoza (1912–1915), followed by Don Telesforo E. Domingo (1935–1937), and Don Teodoro M. Jose, who served multiple terms (1938–1940, 1946–1948). Don Tomas Corpus also served during tumultuous times (1941–1944, 1946–1947), alongside Don Juan Sumalbag (1949–1951), and Don Benedicto M. Ramos (1956–1959). Leadership continued with Don Catalino S. Ocampo (1959), Don Domocrito M. Jose (1964–1971), and Dr. Cenon E. Ancheta (1972–1979, 1986–1988). Don Delfin H. Divina held office during two separate periods (1952–1955, 1960–1963, 1980–1986), followed by Judge Florencio Florendo (1988–1995). The town also saw leadership under Amado R. Corpuz (1995–2004, 2007–2016), Grace Uy Corpuz (2004–2007), Flor Paguio Esteban (2016–2025), and currently, Gen. Jose S. Hidalgo, Jr. who took office in 2025. Each mayor has played a vital role in shaping Cuyapo's progress and preserving its rich heritage.</p>
+  </section>
+
+<script>
+  // Scroll fade-in effect for each section
+  const fadeElems = document.querySelectorAll('.fade-in');
+
+  function checkVisibility() {
+    const triggerBottom = window.innerHeight * 0.85;
+
+    fadeElems.forEach(elem => {
+      const elemTop = elem.getBoundingClientRect().top;
+
+      if (elemTop < triggerBottom) {
+        elem.classList.add('visible');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', checkVisibility);
+  window.addEventListener('load', checkVisibility);
+</script>
+
+</body>
+</html>
