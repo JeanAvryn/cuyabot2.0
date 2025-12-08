@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Barangays</title>
+  <style>
+    /* simple CSS for cards */
+    #barangay-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .barangay-card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>Barangays of Cuyapo</h1>
+  <div id="barangay-list">Loading...</div>
+
+  <script>
+    async function loadBarangays() {
+      const container = document.getElementById("barangay-list");
+      try {
+        const res = await fetch("/barangays");
+        if (!res.ok) throw new Error('Network response was not ok');
+        const data = await res.json();
+
+        container.innerHTML = ""; // clear loading text
+
+        data.forEach(b => {
+          const card = document.createElement("div");
+          card.className = "barangay-card";
+          card.innerHTML = `
+            <h2>${b.barangay_name}</h2>
+            <p><strong>Population:</strong> ${b.population}</p>
+            <p><strong>Captain:</strong> ${b.captain}</p>
+            <p><strong>Kagawads:</strong> 
+              ${b.kagawad_1}, ${b.kagawad_2}, ${b.kagawad_3},
+              ${b.kagawad_4}, ${b.kagawad_5}, ${b.kagawad_6}, ${b.kagawad_7}
+            </p>
+            <p><strong>Secretary:</strong> ${b.secretary}</p>
+            <p><strong>SK Chairman:</strong> ${b.sk_chairman}</p>
+          `;
+          container.appendChild(card);
+        });
+
+      } catch (error) {
+        container.innerHTML = "Failed to load barangays: " + error.message;
+      }
+    }
+
+    loadBarangays();
+  </script>
+</body>
+</html>
