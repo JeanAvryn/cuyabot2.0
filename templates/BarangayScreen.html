@@ -1,62 +1,284 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Barangays</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Barangay Directory</title>
   <style>
-    /* simple CSS for cards */
-    #barangay-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 20px;
-      padding: 20px;
+    /* GLOBAL */
+    body {
+        font-family: 'Inter', system-ui, sans-serif;
+        background: linear-gradient(135deg, #eef3ff, #f9fbff);
+        margin: 0;
+        padding: 32px 16px;
     }
-    .barangay-card {
-      background: rgba(255, 255, 255, 0.9);
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+
+    h1 {
+        text-align: center;
+        margin-bottom: 24px;
+        color: #1e3a8a;
+        font-weight: 800;
+        font-size: 32px;
+        letter-spacing: -0.5px;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.05);
     }
-  </style>
+
+    /* SEARCH BAR */
+    .controls {
+        max-width: 1200px;
+        margin: 0 auto 20px;
+        display: flex;
+        gap: 14px;
+        align-items: center;
+    }
+
+    #searchInput {
+        flex: 1;
+        padding: 14px 18px;
+        padding-left: 44px;
+        border-radius: 14px;
+        border: 1px solid #d4d9e6;
+        font-size: 15px;
+        background: #fff url('https://upload.wikimedia.org/wikipedia/commons/5/55/Magnifying_glass_icon.svg') no-repeat 14px center / 18px;
+        transition: 0.3s ease;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    #searchInput:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37,99,235,0.25);
+        background-color: #fff;
+    }
+
+    #resultCount {
+        white-space: nowrap;
+        color: #4b5563;
+        font-size: 14px;
+    }
+
+    /* TABLE WRAPPER */
+    .table-wrapper {
+        max-width: 1200px;
+        margin: 0 auto;
+        border-radius: 20px;
+        overflow: hidden;
+        background: rgba(255,255,255,0.9);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    /* HEADERS */
+    thead th {
+        background: #1d4ed8;
+        color: #fff;
+        padding: 16px;
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+    }
+
+    /* BODY CELLS */
+    tbody td {
+        padding: 14px 18px;
+        font-size: 15px;
+        color: #1f2937;
+        border-bottom: 1px solid #eef2f7;
+        transition: background 0.2s ease;
+    }
+
+    tbody tr:nth-child(even) {
+        background: #f8fbff;
+    }
+
+    tbody tr:hover {
+        background: #e8f0ff;
+        transition: 0.2s ease;
+    }
+
+    /* EMPTY ROW */
+    .empty {
+        padding: 28px !important;
+        text-align: center;
+        font-size: 15px;
+        color: #6b7280;
+    }
+
+    /* MOBILE */
+    @media (max-width: 900px) {
+        tbody td, thead th {
+            font-size: 13px;
+            padding: 10px 12px;
+        }
+        #searchInput {
+            font-size: 14px;
+        }
+        h1 {
+            font-size: 26px;
+        }
+    }
+</style>
+
 </head>
 <body>
-  <h1>Barangays of Cuyapo</h1>
-  <div id="barangay-list">Loading...</div>
+  <h1>Barangay Officials — Cuyapo</h1>
 
-  <script>
-    async function loadBarangays() {
-      const container = document.getElementById("barangay-list");
-      try {
-        const res = await fetch("/barangays");
-        if (!res.ok) throw new Error('Network response was not ok');
-        const data = await res.json();
+  <div class="controls">
+    <input id="searchInput" type="search" placeholder="Search barangay, captain, SB member, SK, secretary, or population..." />
+    <div class="muted" id="resultCount"></div>
+  </div>
 
-        container.innerHTML = ""; // clear loading text
+  <div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Barangay</th>
+                <th>Population</th>
+                <th>Captain</th>
+                <th>SB Members</th>
+                <th>SK Chairperson</th>
+                <th>Secretary</th>
+            </tr>
+        </thead>
+        <tbody id="barangayTable">
+            <tr><td class="empty" colspan="6">Loading...</td></tr>
+        </tbody>
+    </table>
+</div>
 
-        data.forEach(b => {
-          const card = document.createElement("div");
-          card.className = "barangay-card";
-          card.innerHTML = `
-            <h2>${b.barangay_name}</h2>
-            <p><strong>Population:</strong> ${b.population}</p>
-            <p><strong>Captain:</strong> ${b.captain}</p>
-            <p><strong>Kagawads:</strong> 
-              ${b.kagawad_1}, ${b.kagawad_2}, ${b.kagawad_3},
-              ${b.kagawad_4}, ${b.kagawad_5}, ${b.kagawad_6}, ${b.kagawad_7}
-            </p>
-            <p><strong>Secretary:</strong> ${b.secretary}</p>
-            <p><strong>SK Chairman:</strong> ${b.sk_chairman}</p>
-          `;
-          container.appendChild(card);
-        });
 
-      } catch (error) {
-        container.innerHTML = "Failed to load barangays: " + error.message;
-      }
-    }
+<script>
+/* ---- Utils ---- */
+function debounce(fn, wait=180){
+  let t;
+  return (...args) => {
+    clearTimeout(t);
+    t = setTimeout(()=> fn(...args), wait);
+  };
+}
 
-    loadBarangays();
-  </script>
+/* ---- State ---- */
+let barangayList = [];   // raw rows from API
+let renderedList = [];   // currently displayed after filtering
+
+/* ---- Helpers ---- */
+function buildSbMembers(row){
+  const keys = ['kagawad_1','kagawad_2','kagawad_3','kagawad_4','kagawad_5','kagawad_6','kagawad_7'];
+  return keys.map(k => (row[k] || '').toString().trim()).filter(Boolean).join(', ');
+}
+
+function normalize(s){
+  return (s===null || s===undefined) ? '' : String(s).toLowerCase();
+}
+
+/* ---- Rendering ---- */
+function renderTable(list){
+  const tbody = document.getElementById('barangayTable');
+  const countEl = document.getElementById('resultCount');
+  renderedList = list;
+
+  if(!list || list.length === 0){
+    tbody.innerHTML = '<tr><td class="empty" colspan="6">No results found.</td></tr>';
+    countEl.textContent = '0 results';
+    return;
+  }
+
+  countEl.textContent = `${list.length} result${list.length>1?'s':''}`;
+
+  tbody.innerHTML = list.map(row => {
+    const sb = buildSbMembers(row) || '-';
+    return `
+      <tr>
+        <td>${row.barangay_name || '-'}</td>
+        <td>${row.population || '-'}</td>
+        <td>${row.captain || '-'}</td>
+        <td>${sb}</td>
+        <td>${row.sk_chairman || '-'}</td>
+        <td>${row.secretary || '-'}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+/* ---- Search / Filter ---- */
+function matchesRow(row, q){
+  if(!q) return true;
+  q = q.toLowerCase();
+
+  // check main fields
+  if(normalize(row.barangay_name).includes(q)) return true;
+  if(normalize(row.captain).includes(q)) return true;
+  if(normalize(row.sk_chairman).includes(q)) return true;
+  if(normalize(row.secretary).includes(q)) return true;
+
+  // check population as number match (allow numeric queries)
+  if(q.match(/^\d+$/) && String(row.population || '').includes(q)) return true;
+
+  // check kagawads combined
+  if(normalize(buildSbMembers(row)).includes(q)) return true;
+
+  return false;
+}
+
+const onSearchInput = debounce(() => {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if(!q){
+    renderTable(barangayList);
+    return;
+  }
+  const filtered = barangayList.filter(r => matchesRow(r, q));
+  renderTable(filtered);
+}, 120);
+
+/* ---- Load data ---- */
+async function loadBarangays(){
+  const tbody = document.getElementById('barangayTable');
+  try {
+    const res = await fetch('/api/barangays');
+    if(!res.ok) throw new Error('Network response was not ok: ' + res.status);
+    const data = await res.json();
+
+    // ensure NaNs/special values replaced (backend should do this, but double-safe)
+    barangayList = (data || []).map(r => {
+      // unify keys and ensure string types
+      return {
+        barangay_name: r.barangay_name ?? r.Barangay ?? '',
+        population: r.population ?? r.Population ?? '',
+        captain: r.captain ?? r.Captain ?? '',
+        kagawad_1: r.kagawad_1 ?? r['kagawad_1'] ?? '',
+        kagawad_2: r.kagawad_2 ?? r['kagawad_2'] ?? '',
+        kagawad_3: r.kagawad_3 ?? r['kagawad_3'] ?? '',
+        kagawad_4: r.kagawad_4 ?? r['kagawad_4'] ?? '',
+        kagawad_5: r.kagawad_5 ?? r['kagawad_5'] ?? '',
+        kagawad_6: r.kagawad_6 ?? r['kagawad_6'] ?? '',
+        kagawad_7: r.kagawad_7 ?? r['kagawad_7'] ?? '',
+        secretary: r.secretary ?? r.Secretary ?? '',
+        sk_chairman: r.sk_chairman ?? r['sk_chairman'] ?? r['SK Chairperson'] ?? ''
+      };
+    });
+
+    renderTable(barangayList);
+
+  } catch(err){
+    tbody.innerHTML = `<tr><td class="empty" colspan="6">Failed to load barangays: ${err.message}</td></tr>`;
+    console.error('Load barangays error', err);
+  }
+}
+
+/* ---- Events ---- */
+document.getElementById('searchInput').addEventListener('input', onSearchInput);
+
+/* ---- Init ---- */
+loadBarangays();
+</script>
 </body>
 </html>

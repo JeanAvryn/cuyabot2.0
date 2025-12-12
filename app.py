@@ -1,5 +1,6 @@
 from flask import Flask, render_template, jsonify
 import pandas as pd
+import os
 
 app = Flask(__name__)
 
@@ -39,11 +40,13 @@ def new_report():
 def news():
     return render_template('NewsScreen.html')
 
-# Barangays JSON API endpoint
-@app.route('/barangays')
+@app.route('/api/barangays')
 def get_barangays():
     try:
-        df = pd.read_excel("backend/data/barangays.xlsx", sheet_name="barangays")
+        df = pd.read_excel("backend/data/barangays.xlsx")
+
+        df = df.fillna("")
+
         data = df.to_dict(orient="records")
         return jsonify(data)
     except Exception as e:
