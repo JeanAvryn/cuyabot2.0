@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LGU Hotlines</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 40px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  color: #fff;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* BLURRED BACKGROUND IMAGE */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("/static/images/hotlines-bg.jpg") center/cover no-repeat;
+  filter: blur(8px) brightness(0.6);
+  transform: scale(1.05); /* avoids edge blur gaps */
+  z-index: -1;
+}
+
+/* PAGE TITLE */
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+/* GLASS CONTAINER */
+.table-container {
+  max-width: 900px;
+  margin: auto;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: rgba(0,0,0,0.4);
+}
+
+th, td {
+  padding: 15px;
+  text-align: left;
+}
+
+th {
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+}
+
+tr:not(:last-child) {
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+tr:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+/* LOGO PLACEHOLDER */
+.logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #333;
+}
+
+/* PHONE NUMBER */
+.phone {
+  font-weight: bold;
+  letter-spacing: 0.06em;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  body {
+    padding: 20px;
+  }
+
+  th, td {
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>LGU Cuyapo — Emergency Hotlines</h1>
+
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>LOGO</th>
+        <th>OFFICE</th>
+        <th>TELEPHONE NUMBER</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="logo">LOGO</div></td>
+        <td>PNP Cuyapo</td>
+        <td class="phone">0912-345-6789</td>
+      </tr>
+      <tr>
+        <td><div class="logo">LOGO</div></td>
+        <td>BFP Cuyapo</td>
+        <td class="phone">0998-765-4321</td>
+      </tr>
+      <tr>
+        <td><div class="logo">LOGO</div></td>
+        <td>Rural Health Unit</td>
+        <td class="phone">(044) 123-4567</td>
+      </tr>
+      <tr>
+        <td><div class="logo">LOGO</div></td>
+        <td>Municipal DRRMO</td>
+        <td class="phone">0917-000-1111</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
